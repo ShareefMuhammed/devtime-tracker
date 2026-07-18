@@ -1,0 +1,26 @@
+# Local Database & Exports
+data/
+reports/
+
+# Python Cache & Build Artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+ENV/
+.env
+.venv
+
+# Testing Cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editor / OS settings
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
