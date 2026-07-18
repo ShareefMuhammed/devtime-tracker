@@ -53,40 +53,7 @@ developer-time-tracker/
 └── tests/              # Comprehensive pytest/unittest suites
 ```
 
----
 
-## Installation & Setup
-
-### Prerequisites
-- Python 3.11 or higher.
-
-### Quick Setup
-
-1. **Clone the project:**
-   ```bash
-   git clone https://github.com/ShareefMuhammed/developer-time-tracker.git
-   cd developer-time-tracker
-   ```
-
-2. **Configure Global Access (Optional, Recommended):**
-
-   Instead of running `python main.py` or navigating to the directory, you can configure your computer to run the command `tracker` from **any directory**:
-
-   - **Windows (PowerShell):**
-     Open PowerShell as administrator and run:
-     ```powershell
-     [System.Environment]::SetEnvironmentVariable("Path", [System.Environment]::GetEnvironmentVariable("Path", "User") + ";C:\path\to\developer-time-tracker", "User")
-     ```
-     *Restart your terminal afterwards for the change to take effect.*
-
-   - **Linux / macOS:**
-     Create a symlink in your local bin folder:
-     ```bash
-     chmod +x tracker
-     ln -s "$(pwd)/tracker" /usr/local/bin/tracker
-     ```
-
----
 
 ## Usage Guide
 
@@ -231,29 +198,7 @@ tracker export csv
 [*] Report successfully exported to: C:\path\to\developer-time-tracker\reports\report-2026-07-18.csv
 ```
 
----
 
-## Unit Tests
-
-A comprehensive unit test suite validates storage atomicity, constraints logic, duration calculations, custom error validations, and reports filters.
-
-Run the test suite using Python's built-in `unittest` discovery framework:
-```bash
-python -m unittest discover -s tests
-```
-
----
-
-## Future Blueprint (Version 2 Roadmap)
-
-Architecture files have been prepared to accept these upcoming modules in future releases:
-
-1. **Storage Adaptability**: Migration of storage engine in `storage.py` to SQLite or PostgreSQL without impacting business logic interfaces in `tracker.py`.
-2. **Dynamic UI Visuals**: Incorporating colored logging layouts, dynamic task bars, and visual terminal charts (e.g., using `Rich`).
-3. **Integrations Engine**: Adding background daemons, Git commit hooks integration, and VS Code extensions tracking project windows automatically.
-4. **Productivity Metrics**: Pomodoro timers, notification alerts, billable rates calculation, and weekly focus scoring algorithm.
-
----
 
 ## Contribution Guide
 
