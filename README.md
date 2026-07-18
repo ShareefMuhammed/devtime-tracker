@@ -75,7 +75,7 @@ developer-time-tracker/
    - **Windows (PowerShell):**
      Open PowerShell as administrator and run:
      ```powershell
-     [System.Environment]::SetEnvironmentVariable("Path", [System.Environment]::GetEnvironmentVariable("Path", "User") + ";C:\Users\hp\Desktop\ideas\tracker\developer-time-tracker", "User")
+     [System.Environment]::SetEnvironmentVariable("Path", [System.Environment]::GetEnvironmentVariable("Path", "User") + ";C:\path\to\developer-time-tracker", "User")
      ```
      *Restart your terminal afterwards for the change to take effect.*
 
@@ -228,7 +228,7 @@ tracker export csv
 ```
 *Expected Output:*
 ```text
-[*] Report successfully exported to: C:\Users\hp\Desktop\ideas\tracker\developer-time-tracker\reports\report-2026-07-18.csv
+[*] Report successfully exported to: C:\path\to\developer-time-tracker\reports\report-2026-07-18.csv
 ```
 
 ---
