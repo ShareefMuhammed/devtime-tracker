@@ -18,7 +18,7 @@ Designed as a lightweight, clean-architecture alternative to tools like WakaTime
 - 📋 **Database Auditing**: Detailed logs printing all historical tracking sessions in sorted grids.
 - 📁 **Safety-First persistence**: Atomic local JSON database writing to prevent data corruptions.
 - 🧹 **Input Validation**: Rejects malformed project naming conventions, illegal characters, and commands.
-- 🚀 **Zero Setup**: Portable across Windows, Linux, and macOS.
+- 🚀 **Global CLI Access**: Run the tracker commands from any folder or terminal on your system.
 - 📥 **Exports**: Export tracking session history to clean spreadsheets (`CSV` format).
 
 ---
@@ -33,6 +33,8 @@ developer-time-tracker/
 ├── LICENSE             # MIT License terms
 ├── README.md           # Product documentation
 ├── requirements.txt    # Optional developer dependencies (e.g. testing)
+├── tracker             # CLI Bash wrapper script (Linux/macOS)
+├── tracker.bat         # CLI Batch wrapper script (Windows)
 ├── main.py             # Entry point bootstrap launcher
 ├── config.py           # Configuration manager and directory mappings
 ├── constants.py        # Centralized static configuration constants
@@ -53,7 +55,7 @@ developer-time-tracker/
 
 ---
 
-## Installation
+## Installation & Setup
 
 ### Prerequisites
 - Python 3.11 or higher.
@@ -62,32 +64,38 @@ developer-time-tracker/
 
 1. **Clone the project:**
    ```bash
-   git clone https://github.com/yourusername/developer-time-tracker.git
+   git clone https://github.com/ShareefMuhammed/developer-time-tracker.git
    cd developer-time-tracker
    ```
 
-2. **Add CLI shortcut alias (Optional):**
-   
-   - **Linux / macOS:** Add this line to your shell configuration profile (e.g., `~/.bashrc`, `~/.zshrc`):
-     ```bash
-     alias tracker="python3 /path/to/developer-time-tracker/main.py"
-     ```
-   
-   - **Windows (PowerShell):** Add this function to your PowerShell profile:
+2. **Configure Global Access (Optional, Recommended):**
+
+   Instead of running `python main.py` or navigating to the directory, you can configure your computer to run the command `tracker` from **any directory**:
+
+   - **Windows (PowerShell):**
+     Open PowerShell as administrator and run:
      ```powershell
-     function tracker { python "C:\path\to\developer-time-tracker\main.py" $args }
+     [System.Environment]::SetEnvironmentVariable("Path", [System.Environment]::GetEnvironmentVariable("Path", "User") + ";C:\Users\hp\Desktop\ideas\tracker\developer-time-tracker", "User")
+     ```
+     *Restart your terminal afterwards for the change to take effect.*
+
+   - **Linux / macOS:**
+     Create a symlink in your local bin folder:
+     ```bash
+     chmod +x tracker
+     ln -s "$(pwd)/tracker" /usr/local/bin/tracker
      ```
 
 ---
 
 ## Usage Guide
 
-All interactions are driven by explicit command arguments.
+Once global path variables or wrapper access is configured, you can run all commands directly using `tracker`:
 
 ### 1. Start a Session
 Record when you begin working on a project:
 ```bash
-python main.py start Portfolio
+tracker start Portfolio
 ```
 *Expected Output:*
 ```text
@@ -97,7 +105,7 @@ python main.py start Portfolio
 ### 2. Check Live Status
 Retrieve details on the currently running timer:
 ```bash
-python main.py status
+tracker status
 ```
 *Expected Output:*
 ```text
@@ -113,7 +121,7 @@ python main.py status
 ### 3. Stop Live Session
 Conclude tracking and save worked seconds to database:
 ```bash
-python main.py stop
+tracker stop
 ```
 *Expected Output:*
 ```text
@@ -124,12 +132,12 @@ Worked: 2h 15m
 ### 4. Fetch Today's Productivity Metrics
 Get a breakdown of all work completed today:
 ```bash
-python main.py today
+tracker today
 ```
 *Expected Output:*
 ```text
 ============================================
-           TODAY'S REPORT (2026-07-17)      
+           TODAY'S REPORT (2026-07-18)      
 ============================================
 
 +------------------+----------+----------+
@@ -153,7 +161,7 @@ python main.py today
 ### 5. Fetch Weekly Habits
 View daily aggregates starting from Monday:
 ```bash
-python main.py week
+tracker week
 ```
 *Expected Output:*
 ```text
@@ -186,7 +194,7 @@ python main.py week
 ### 6. View All Sessions
 List every session log:
 ```bash
-python main.py list
+tracker list
 ```
 *Expected Output:*
 ```text
@@ -200,7 +208,7 @@ python main.py list
 
 ### 7. Delete a Log Session
 ```bash
-python main.py delete 1
+tracker delete 1
 ```
 *Expected Output:*
 ```text
@@ -216,11 +224,11 @@ Are you sure you want to delete this session? (y/N): y
 ### 8. Export to CSV Spreadsheet
 Create a CSV file in reports directory:
 ```bash
-python main.py export csv
+tracker export csv
 ```
 *Expected Output:*
 ```text
-[*] Report successfully exported to: C:\path\to\developer-time-tracker\reports\report-2026-07-18.csv
+[*] Report successfully exported to: C:\Users\hp\Desktop\ideas\tracker\developer-time-tracker\reports\report-2026-07-18.csv
 ```
 
 ---
