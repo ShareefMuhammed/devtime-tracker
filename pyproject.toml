@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "developer-time-tracker"
+version = "1.0.0"
+description = "A professional CLI time tracker for developers. Track coding sessions across projects from any terminal."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+keywords = ["cli", "python", "productivity", "time-tracking", "developer-tools"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Utilities",
+]
+authors = [
+    {name = "Developer Time Tracker Contributors"},
+]
+
+[project.scripts]
+tracker = "developer_time_tracker.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yourname/developer-time-tracker"
+Issues = "https://github.com/yourname/developer-time-tracker/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

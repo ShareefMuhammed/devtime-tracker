@@ -1,7 +1,3 @@
-# Local Database & Exports
-data/
-reports/
-
 # Python Cache & Build Artifacts
 __pycache__/
 *.pyc
@@ -14,12 +10,19 @@ ENV/
 .env
 .venv
 
-# Testing Cache
+# Packaging
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# Testing
 .pytest_cache/
 .coverage
 htmlcov/
 
-# Editor / OS settings
+# Editor / OS
 .vscode/
 .idea/
 .DS_Store

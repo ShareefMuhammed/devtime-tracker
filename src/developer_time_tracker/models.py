@@ -6,12 +6,14 @@ Defines python dataclasses used throughout the domain layer.
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, Dict, Optional
-from constants import DATETIME_STORAGE_FORMAT, STATUS_RUNNING
+
+from developer_time_tracker.constants import DATETIME_STORAGE_FORMAT, STATUS_RUNNING
 
 
 @dataclass
 class Session:
     """Represents a single time-tracking session."""
+
     id: int
     project: str
     start: datetime
@@ -25,7 +27,9 @@ class Session:
             "id": self.id,
             "project": self.project,
             "start": self.start.strftime(DATETIME_STORAGE_FORMAT),
-            "end": self.end.strftime(DATETIME_STORAGE_FORMAT) if self.end else None,
+            "end": (
+                self.end.strftime(DATETIME_STORAGE_FORMAT) if self.end else None
+            ),
             "duration_seconds": self.duration_seconds,
             "status": self.status,
         }
@@ -49,13 +53,13 @@ class Session:
                 status=str(data.get("status", STATUS_RUNNING)),
             )
         except (KeyError, ValueError, TypeError) as err:
-            # Let the caller handle serialization error mapping
             raise ValueError(f"Invalid session schema: {err}") from err
 
 
 @dataclass
 class ProjectSummary:
     """Holds time aggregation details for a specific project."""
+
     project: str
     total_duration_seconds: int
     session_count: int
@@ -64,7 +68,8 @@ class ProjectSummary:
 @dataclass
 class DailyReport:
     """Holds summary statistics for a given day."""
-    date_str: str  # YYYY-MM-DD
+
+    date_str: str
     total_duration_seconds: int
-    projects: Dict[str, int]  # maps project name to duration in seconds
+    projects: Dict[str, int]
     session_count: int

@@ -5,15 +5,16 @@ Manages session execution, validation, states, and deletion.
 
 from datetime import datetime
 from typing import List, Optional, Set
-from constants import STATUS_COMPLETED, STATUS_RUNNING
-from exceptions import (
+
+from developer_time_tracker.constants import STATUS_COMPLETED, STATUS_RUNNING
+from developer_time_tracker.exceptions import (
     SessionNotFoundError,
     TrackerAlreadyRunningError,
     TrackerNotRunningError,
 )
-from models import Session
-from storage import JSONStorage
-from utils import validate_project_name
+from developer_time_tracker.models import Session
+from developer_time_tracker.storage import JSONStorage
+from developer_time_tracker.utils import validate_project_name
 
 
 class TimeTracker:
@@ -22,7 +23,9 @@ class TimeTracker:
     def __init__(self, storage: Optional[JSONStorage] = None) -> None:
         self.storage = storage or JSONStorage()
 
-    def start(self, project: str, start_time: Optional[datetime] = None) -> Session:
+    def start(
+        self, project: str, start_time: Optional[datetime] = None
+    ) -> Session:
         """
         Starts a tracking session for a specific project.
         Raises TrackerAlreadyRunningError if a timer is already active.
@@ -30,16 +33,13 @@ class TimeTracker:
         project_name = validate_project_name(project)
         sessions = self.storage.load_sessions()
 
-        # Check for active running sessions
         running_session = self._find_running(sessions)
         if running_session:
             raise TrackerAlreadyRunningError(running_session.project)
 
-        # Allocate unique ID (increment from max ID, start at 1)
         next_id = max((s.id for s in sessions), default=0) + 1
-        
+
         now = start_time or datetime.now()
-        # Strip microsecond precision for storage alignment
         now = now.replace(microsecond=0)
 
         new_session = Session(
@@ -55,7 +55,9 @@ class TimeTracker:
         self.storage.save_sessions(sessions)
         return new_session
 
-    def stop(self, stop_time: Optional[datetime] = None) -> Session:
+    def stop(
+        self, stop_time: Optional[datetime] = None
+    ) -> Session:
         """
         Stops the currently running session and records duration.
         Raises TrackerNotRunningError if no active tracking is occurring.
@@ -69,14 +71,11 @@ class TimeTracker:
         now = stop_time or datetime.now()
         now = now.replace(microsecond=0)
 
-        # Validation: Stop time cannot be before start time
         if now < running_session.start:
-            # Use current time if override stop_time is invalid, or adjust
             now = running_session.start
 
         duration_seconds = int((now - running_session.start).total_seconds())
 
-        # Update the session in place
         running_session.end = now
         running_session.duration_seconds = max(0, duration_seconds)
         running_session.status = STATUS_COMPLETED
@@ -96,7 +95,7 @@ class TimeTracker:
         """
         sessions = self.storage.load_sessions()
         target_session = None
-        
+
         for session in sessions:
             if session.id == session_id:
                 target_session = session
@@ -119,7 +118,8 @@ class TimeTracker:
         projects: Set[str] = {session.project for session in sessions}
         return sorted(list(projects))
 
-    def _find_running(self, sessions: List[Session]) -> Optional[Session]:
+    @staticmethod
+    def _find_running(sessions: List[Session]) -> Optional[Session]:
         """Helper to find the first running session in a list."""
         for session in sessions:
             if session.status == STATUS_RUNNING:
